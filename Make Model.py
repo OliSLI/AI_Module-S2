@@ -29,13 +29,13 @@ X, y = to_arrays(train_raw)
 X_test, y_test = to_arrays(test_raw)
 
 
-# Splits 90% training, 10% validation
+# Splits 87% training, 13% validation
 # stratify=y ensures that each class is represented proportionally
 # random_state=42 ensures the split is reproducible
 X_train, X_val, y_train, y_val = train_test_split(
     X,
     y,
-    test_size=0.1,
+    test_size=0.13,
     stratify=y,
     random_state=42
 )
