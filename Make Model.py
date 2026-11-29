@@ -9,7 +9,7 @@ import tensorflow_datasets as tfds   # Loads rock paper scissors dataset
 from tensorflow import keras         # loads keras for building neural model
 from sklearn.model_selection import train_test_split  # Splits data into training /validation sets
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay  # For model performance viewing
-SEED = 42
+SEED = 22
 
 #Sets the seed for reproducibility, ensuring results are consistent
 os.environ["PYTHONHASHSEED"] = str(SEED)
@@ -21,7 +21,7 @@ IMG = 96 #resizes images to 96x96. quicker/less intense
 
 #downloads and prepares the dataset, asignes images their labels and information about the categories so the model can learn to recognise the signs.
 (train_raw, test_raw), info = tfds.load(
-    "rock_paper_scissors", split=["train", "test"], as_supervised=True, with_info=True)
+    "rock_paper_scissors", split=["train", "test"], as_supervised=True, with_info=True, shuffle_files=False)
 class_names = info.features["label"].names
 
 #takes the dataset and converts the contents into numpy arrays, ready for the model
