@@ -7,7 +7,14 @@ import numpy as np
 import tensorflow_datasets as tfds
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay
+import os
+import random
 
+#set seed for reproducibility
+SEED = 22
+
+random.seed(SEED)
+np.random.seed(SEED)
 #defines path in CPU memory and creates directory if not found
 model_path = Path.home() / ".cache" / "s2-ai" / "hand_landmarker.task"
 model_path.parent.mkdir(parents=True, exist_ok=True)
@@ -57,13 +64,13 @@ def extract(ds):
 
 #splits dataset into testing and training. extracts landmark features and labels using extract function
 (train_raw, test_raw), info = tfds.load(
-    "rock_paper_scissors", split=["train", "test"], as_supervised=True, with_info=True)
+    "rock_paper_scissors", split=["train", "test"], as_supervised=True, with_info=True,shuffle_files=False)
 class_names = info.features["label"].names
 X_train, y_train = extract(train_raw)
 X_test, y_test = extract(test_raw)
 
 # creates a Random Forest classifier using 200 decision trees.
-clf = RandomForestClassifier(n_estimators=200, random_state=22)
+clf = RandomForestClassifier(n_estimators=200, random_state=SEED, n_jobs=1)
 clf.fit(X_train, y_train)
 
 # trains the classifier using the training features and labels.
