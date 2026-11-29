@@ -1,6 +1,7 @@
 #This code is based on the TensorFlow tutorial: https://www.tensorflow.org/tutorials/images/classification
 
 import os
+import random
 import numpy as np                  # Number handling library
 import matplotlib.pyplot as plt     # For graph
 import tensorflow as tf              # Machinelearning library
@@ -8,7 +9,14 @@ import tensorflow_datasets as tfds   # Loads rock paper scissors dataset
 from tensorflow import keras         # loads keras for building neural model
 from sklearn.model_selection import train_test_split  # Splits data into training /validation sets
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay  # For model performance viewing
+SEED = 42
 
+#Sets the seed for reproducibility, ensuring results are consistent
+os.environ["PYTHONHASHSEED"] = str(SEED)
+random.seed(SEED)
+np.random.seed(SEED)
+tf.keras.utils.set_random_seed(SEED)
+tf.config.experimental.enable_op_determinism()
 IMG = 96 #resizes images to 96x96. quicker/less intense
 
 #downloads and prepares the dataset, asignes images their labels and information about the categories so the model can learn to recognise the signs.
