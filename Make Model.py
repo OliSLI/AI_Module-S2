@@ -9,6 +9,10 @@ import tensorflow_datasets as tfds   # Loads rock paper scissors dataset
 from tensorflow import keras         # loads keras for building neural model
 from sklearn.model_selection import train_test_split  # Splits data into training /validation sets
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay  # For model performance viewing
+
+from sklearn.dummy import DummyClassifier #used for baseline model to compare with CNN performance
+from sklearn.model_selection import cross_val_score
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 SEED = 22
 
 #Sets the seed for reproducibility, ensuring results are consistent
@@ -17,6 +21,9 @@ random.seed(SEED)
 np.random.seed(SEED)
 tf.keras.utils.set_random_seed(SEED)
 tf.config.experimental.enable_op_determinism()
+
+
+
 IMG = 96 #resizes images to 96x96. quicker/less intense
 
 #downloads and prepares the dataset, asignes images their labels and information about the categories so the model can learn to recognise the signs.
@@ -35,8 +42,6 @@ def to_arrays(ds):
 #training dataset into NumPy arrays
 X, y = to_arrays(train_raw)
 X_test, y_test = to_arrays(test_raw)
-
-
 # Splits 87% training, 13% validation
 # stratify=y ensures that each class is represented proportionally
 # random_state=42 ensures the split is reproducible
@@ -48,6 +53,20 @@ X_train, X_val, y_train, y_val = train_test_split(
     random_state=22
 )
 
+#gives baseline performance of an untrained model, can be used in comparison to CNN later
+X_tr = np.zeros((len(y_train), 1))
+X_te = np.zeros((len(y_test), 1))
+
+dummy = DummyClassifier(strategy="most_frequent").fit(X_tr, y_train)
+pred = dummy.predict(X_te)
+
+print("test accuracy :", accuracy_score(y_test, pred))
+print("test precision:", precision_score(y_test, pred, average="macro", zero_division=0))
+print("test recall   :", recall_score(y_test, pred, average="macro"))
+print("test F1       :", f1_score(y_test, pred, average="macro", zero_division=0))
+
+print("cv accuracy   :", cross_val_score(dummy, X_tr, y_train, cv=5, scoring="accuracy").mean())
+print("cv recall     :", cross_val_score(dummy, X_tr, y_train, cv=5, scoring="recall_macro").mean())
 
 # setup for cnn
 model = keras.models.Sequential([
