@@ -55,6 +55,7 @@ def landmark_features(rgb_image):
 def extract(ds):
     #creates empty lists to store the features (X) and labels (y) and counter for images processed
     X, y, total = [], [], 0
+
     for img, label in tfds.as_numpy(ds):
         total += 1
         f = landmark_features(img)
@@ -80,7 +81,6 @@ clf.fit(X_train, y_train)
 pred = clf.predict(X_test)
 
 print(classification_report(y_test, pred, target_names=class_names))
-
 # saves the confusion matrix in repo
 #https://joblib.readthedocs.io/](https://joblib.readthedocs.io 
 ConfusionMatrixDisplay.from_predictions(

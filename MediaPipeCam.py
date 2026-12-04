@@ -45,6 +45,7 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as hand_landmar
                 time.monotonic_ns() // 1_000_000,
             )
             #Loops for each hand detected by MediaPipe.
+            #New method to calcualtate bounding box and label for each hand detected as had issue with previous method in keras.py
             for landmarks in result.hand_landmarks:
                 #Extracts xyz coordinates of the hand landmarks.
                 pts = np.array([[p.x, p.y, p.z] for p in landmarks])

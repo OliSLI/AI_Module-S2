@@ -22,6 +22,7 @@ classifier = keras.models.load_model("rps_cnn.keras")
 model_path = Path.home() / ".cache" / "s2-ai" / "hand_landmarker.task"
 model_path.parent.mkdir(parents=True, exist_ok=True)
 #downloads model if not found in CPU memory
+#https://pierre-schwartz.medium.com/real-time-hand-tracking-in-python-with-opencv-and-mediapipe-5e132dbba7fa
 if not model_path.exists():
     model_url = (
         "https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
@@ -55,7 +56,8 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as hand_landmar
                 mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb),
                 time.monotonic_ns() // 1_000_000,
             )
-
+            #https://pierre-schwartz.medium.com/real-time-hand-tracking-in-python-with-opencv-and-mediapipe-5e132dbba7fa
+            #helps crop hand from frame into 96x96 image for model to predict from
             for landmarks in result.hand_landmarks:
                 #boundaries for hands
                 xs = [p.x for p in landmarks]
@@ -72,14 +74,14 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as hand_landmar
                 crop = rgb[top:bottom, left:right]
                 if crop.size == 0:
                     continue
-                crop = cv2.resize(crop, (96, 96)).astype("float32")
+                crop = cv2.resize(crop, (96, 96)).astype("float32")  
                 #calculates probability using the model and gives label of greatest probability
                 probs = classifier.predict(crop[np.newaxis], verbose=0)[0]
                 label = f"{class_names[probs.argmax()]} {probs.max():.2f}"
                 #gives prediction label
                 cv2.rectangle(frame, (left, top), (right, bottom), (0, 255, 0), 2)
                 cv2.putText(frame, label, (left, max(20, top - 8)),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
             #makes window with feed
             cv2.imshow("Rock Paper Scissors", frame)
             #quits the program if user presses q
