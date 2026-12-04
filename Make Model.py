@@ -9,7 +9,6 @@ import tensorflow_datasets as tfds   # Loads rock paper scissors dataset
 from tensorflow import keras         # loads keras for building neural model
 from sklearn.model_selection import train_test_split  # Splits data into training /validation sets
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay  # For model performance viewing
-
 from sklearn.dummy import DummyClassifier #used for baseline model to compare with CNN performance
 from sklearn.model_selection import cross_val_score
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score

@@ -10,9 +10,10 @@ from sklearn.metrics import classification_report, ConfusionMatrixDisplay
 import os
 import random
 
+
 #set seed for reproducibility
 SEED = 22
-
+#https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/python used for code information and guidance on how to install and use mediapipe hand tracker 
 random.seed(SEED)
 np.random.seed(SEED)
 #defines path in CPU memory and creates directory if not found
@@ -50,6 +51,7 @@ def landmark_features(rgb_image):
     return (pts / np.abs(pts).max()).flatten()
 
 #function to extract hand landmark features and labels from a dataset
+#https://www.tensorflow.org/datasets/api_docs/python/tfds/as_numpy 
 def extract(ds):
     #creates empty lists to store the features (X) and labels (y) and counter for images processed
     X, y, total = [], [], 0
@@ -70,6 +72,7 @@ X_train, y_train = extract(train_raw)
 X_test, y_test = extract(test_raw)
 
 # creates a Random Forest classifier using 200 decision trees.
+#https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
 clf = RandomForestClassifier(n_estimators=200, random_state=SEED, n_jobs=1)
 clf.fit(X_train, y_train)
 
@@ -79,6 +82,7 @@ pred = clf.predict(X_test)
 print(classification_report(y_test, pred, target_names=class_names))
 
 # saves the confusion matrix in repo
+#https://joblib.readthedocs.io/](https://joblib.readthedocs.io 
 ConfusionMatrixDisplay.from_predictions(
     y_test, pred, display_labels=class_names, cmap="Blues")
 plt.savefig("confusion_matrix_landmarks.png", dpi=150, bbox_inches="tight")

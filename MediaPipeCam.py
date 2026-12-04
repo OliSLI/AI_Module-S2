@@ -18,6 +18,7 @@ if not model_path.exists():
     with urlopen(url, timeout=30) as r:
         model_path.write_bytes(r.read())
 #defines options for mediapipelines hand tracker model, path, running mode and max hands to track
+#https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/python used for code information and guidance on how to install and use mediapipe hand tracker 
 options = mp.tasks.vision.HandLandmarkerOptions(
     base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path)),
     running_mode=mp.tasks.vision.RunningMode.VIDEO,
